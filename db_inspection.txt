@@ -1,0 +1,40 @@
+
+Structure of tbl_painting:
+('painting_id', 'int', 'NO', 'PRI', None, 'auto_increment')
+('artist_id', 'int', 'YES', 'MUL', None, '')
+('category_id', 'int', 'YES', 'MUL', None, '')
+('subcategory_id', 'int', 'YES', 'MUL', None, '')
+('title', 'varchar(200)', 'NO', '', None, '')
+('description', 'text', 'YES', '', None, '')
+('price', 'decimal(10,2)', 'NO', '', None, '')
+('image_url', 'varchar(500)', 'YES', '', None, '')
+('status', "enum('pending','approved','rejected','sold')", 'YES', '', 'pending', '')
+('created_at', 'timestamp', 'YES', '', 'CURRENT_TIMESTAMP', 'DEFAULT_GENERATED')
+('extras', 'json', 'YES', '', None, '')
+('materials', 'text', 'YES', '', None, '')
+
+Structure of tbl_painting_size:
+('size_id', 'int', 'NO', 'PRI', None, 'auto_increment')
+('painting_id', 'int', 'YES', 'MUL', None, '')
+('size_label', 'varchar(50)', 'YES', '', None, '')
+('price', 'decimal(10,2)', 'YES', '', None, '')
+('stock', 'int', 'YES', '', '1', '')
+
+Structure of tbl_delivery:
+('delivery_id', 'int', 'NO', 'PRI', None, 'auto_increment')
+('payment_id', 'int', 'YES', 'MUL', None, '')
+('status', "enum('processing','shipping','shipped','out_for_delivery','delivered')", 'YES', '', 'processing', '')
+('courier_details', 'varchar(255)', 'YES', '', None, '')
+('updated_at', 'timestamp', 'YES', '', 'CURRENT_TIMESTAMP', 'DEFAULT_GENERATED on update CURRENT_TIMESTAMP')
+('estimated_date', 'date', 'YES', '', None, '')
+('partner_id', 'int', 'YES', '', None, '')
+('delivery_address', 'text', 'YES', '', None, '')
+
+Structure of tbl_payment:
+('payment_id', 'int', 'NO', 'PRI', None, 'auto_increment')
+('cart_id', 'int', 'YES', 'MUL', None, '')
+('user_id', 'int', 'YES', 'MUL', None, '')
+('amount', 'decimal(10,2)', 'YES', '', None, '')
+('payment_method', 'varchar(50)', 'YES', '', 'Card', '')
+('payment_status', "enum('pending','completed','failed')", 'YES', '', 'pending', '')
+('payment_date', 'timestamp', 'YES', '', 'CURRENT_TIMESTAMP', 'DEFAULT_GENERATED')

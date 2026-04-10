@@ -1,0 +1,284 @@
+/* Gallery.css */
+
+/* Main Page Container */
+.gallery-page {
+    position: relative;
+    background: linear-gradient(135deg, #fffbf0 0%, #fff 100%);
+    min-height: 100vh;
+    padding-top: 40px;
+    padding-bottom: 80px;
+    overflow-x: hidden;
+}
+
+/* Background Abstract Shapes */
+.gallery-page::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 107, 107, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.gallery-page::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -200px;
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(78, 205, 196, 0.05) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Container */
+.gallery-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* Header Section */
+.gallery-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.gallery-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #2c3e50, #e67e22, #c0392b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.gallery-subtitle {
+    font-family: 'Lato', sans-serif;
+    color: #7f8c8d;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Layout */
+.gallery-layout {
+    display: flex;
+    gap: 50px;
+}
+
+.gallery-sidebar-wrapper {
+    width: 280px;
+    flex-shrink: 0;
+}
+
+.gallery-main {
+    flex: 1;
+}
+
+/* Filters Row (Top) */
+.filters-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    border-radius: 30px;
+    border: 2px solid transparent;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    color: #333;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
+}
+
+/* Grid Layout */
+.filters-row {
+    margin-bottom: 40px;
+}
+
+.filter-group {
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.filter-group:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    color: var(--primary-color);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    perspective: 1000px;
+    /* For 3D effects if needed */
+}
+
+/* Painting Card Enhancements */
+/* These styles target the existing PaintingCard component when inside .gallery-grid */
+.gallery-grid .painting-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-grid .painting-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.gallery-grid .card-img {
+    height: 300px !important;
+    /* Taller images */
+}
+
+/* Empty State */
+.gallery-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    border: 1px dashed #ddd;
+}
+
+.gallery-empty h3 {
+    font-family: 'Playfair Display', serif;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+/* Loading State */
+.gallery-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    color: #aaa;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: var(--secondary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animation for items entering */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gallery-grid>* {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Staggered animation delays */
+.gallery-grid>*:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.gallery-grid>*:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.gallery-grid>*:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.gallery-grid>*:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.gallery-grid>*:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.gallery-grid>*:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .gallery-sidebar-wrapper {
+        display: none;
+    }
+
+    .gallery-header {
+        margin-bottom: 40px;
+    }
+
+    .gallery-title {
+        font-size: 2.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+    }
+}

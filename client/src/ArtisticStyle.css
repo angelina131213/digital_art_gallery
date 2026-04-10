@@ -1,0 +1,124 @@
+/* Artistic and Colorful Styles for Art Gallery */
+
+.artistic-mesh-bg {
+    background-color: #ffffff;
+    background-image:
+        radial-gradient(at 0% 0%, hsla(353, 74%, 60%, 1) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 0% 50%, hsla(208, 49%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 50%, hsla(242, 49%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 0% 100%, hsla(202, 49%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 50% 100%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+        radial-gradient(at 100% 100%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.artistic-hero-gradient {
+    background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.artistic-heading {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.about-mesh {
+    background: radial-gradient(circle at top left, #ffefba, #ffffff),
+        radial-gradient(circle at bottom right, #ffffff, #ffefba);
+}
+
+.artist-page-bg {
+    background: linear-gradient(145deg, #f5f5f7 0%, #fff 50%, #f5f5f7 100%);
+}
+
+.colorful-header {
+    background: linear-gradient(135deg, #c0392b 0%, #2980b9 50%, #2c3e50 100%);
+    padding: 100px 20px;
+    color: white !important;
+    text-align: center;
+    border-radius: 0 0 50px 50px;
+}
+
+.colorful-header h1 {
+    color: white !important;
+}
+
+.floating-shades {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(192, 57, 43, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.shade-1 {
+    top: -100px;
+    left: -100px;
+    animation: float 15s infinite alternate;
+}
+
+.shade-2 {
+    bottom: -100px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(46, 204, 113, 0.1) 0%, transparent 70%);
+    animation: float 20s infinite alternate-reverse;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(50px, 50px) scale(1.1);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.artist-card-vibrant {
+    position: relative;
+    overflow: hidden;
+}
+
+.artist-card-vibrant::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, #ff6b6b, #4ecdc4, #45b7d1);
+}

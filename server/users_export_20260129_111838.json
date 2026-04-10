@@ -1,0 +1,13 @@
+[
+  {
+    "user_id": 1,
+    "name": "System Admin",
+    "email": "admin@gallery.com",
+    "phone": "0000000000",
+    "user_type": "admin",
+    "bio": null,
+    "profile_image": null,
+    "status": "active",
+    "created_at": "2026-01-29 11:09:40"
+  }
+]

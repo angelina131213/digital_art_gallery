@@ -1,0 +1,17 @@
+node_modules/
+mysql_data/
+*.csv
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+env
+bin/
+obj/
+*.log
+.vscode/
+.idea/
+.DS_Store

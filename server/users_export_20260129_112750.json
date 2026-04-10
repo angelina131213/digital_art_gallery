@@ -1,0 +1,68 @@
+[
+  {
+    "user_id": 1,
+    "name": "System Admin",
+    "email": "admin@gallery.com",
+    "phone": "0000000000",
+    "user_type": "admin",
+    "bio": null,
+    "profile_image": null,
+    "status": "active",
+    "created_at": "2026-01-29 11:09:40"
+  },
+  {
+    "user_id": 2,
+    "name": "Emily Chen",
+    "email": "emily.chen@artgallery.com",
+    "phone": "1234567890",
+    "user_type": "artist",
+    "bio": "Contemporary artist specializing in abstract expressionism and modern interpretations.",
+    "profile_image": null,
+    "status": "active",
+    "created_at": "2026-01-29 11:27:03"
+  },
+  {
+    "user_id": 3,
+    "name": "Marcus Thompson",
+    "email": "marcus.t@artgallery.com",
+    "phone": "1234567891",
+    "user_type": "artist",
+    "bio": "Nature enthusiast capturing the beauty of landscapes and wildlife through vibrant paintings.",
+    "profile_image": null,
+    "status": "active",
+    "created_at": "2026-01-29 11:27:04"
+  },
+  {
+    "user_id": 4,
+    "name": "Sofia Rodriguez",
+    "email": "sofia.r@artgallery.com",
+    "phone": "1234567892",
+    "user_type": "artist",
+    "bio": "Portrait artist with a focus on realistic and character-driven works.",
+    "profile_image": null,
+    "status": "active",
+    "created_at": "2026-01-29 11:27:04"
+  },
+  {
+    "user_id": 5,
+    "name": "David Park",
+    "email": "david.park@artgallery.com",
+    "phone": "1234567893",
+    "user_type": "artist",
+    "bio": "Modern art creator blending pop art and minimalism in unique ways.",
+    "profile_image": null,
+    "status": "active",
+    "created_at": "2026-01-29 11:27:04"
+  },
+  {
+    "user_id": 6,
+    "name": "Aisha Patel",
+    "email": "aisha.patel@artgallery.com",
+    "phone": "1234567894",
+    "user_type": "artist",
+    "bio": "Abstract artist exploring color fields and geometric patterns.",
+    "profile_image": null,
+    "status": "active",
+    "created_at": "2026-01-29 11:27:04"
+  }
+]
